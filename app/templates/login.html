@@ -1,0 +1,35 @@
+
+{% extends "base_layout.html" %}
+
+{% block title %}Login - HealthPredict{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5">
+        <div class="card shadow-lg">
+            <div class="card-header text-center">
+                <h3>Welcome Back</h3>
+                <small class="text-muted">Sign in to continue your health assessment</small>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('login') }}" method="post">
+                    <div class="mb-4">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control form-control-lg" id="username" name="username" required placeholder="Enter your username">
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control form-control-lg" id="password" name="password" required placeholder="••••••••">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center py-3">
+                <small class="text-muted">Don't have an account? <a href="{{ url_for('signup') }}" class="text-decoration-none" style="color: var(--accent-color);">Create one</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

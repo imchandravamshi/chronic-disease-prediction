@@ -1,0 +1,69 @@
+
+{% extends "base_layout.html" %}
+
+{% block title %}HealthPredict Dashboard{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5 mt-5">
+    <h1 class="display-4 fw-bold" style="background: linear-gradient(to right, #fff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Chronic Disease Prediction System</h1>
+    <p class="lead mt-3" style="color: var(--text-muted);">AI-powered early detection for Diabetes, Breast Cancer, Thyroid, and PCOS.</p>
+</div>
+
+<div class="row g-4">
+    <!-- Diabetes Card -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-droplet-fill text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">Diabetes</h5>
+                <p class="card-text text-muted small">Predict diabetes risk based on medical parameters like Glucose, BMI, etc.</p>
+                <a href="{{ url_for('predict_diabetes') }}" class="btn btn-primary stretched-link">Analyze</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breast Cancer Card -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-bandaid-fill text-warning" style="font-size: 3rem; color: #f472b6 !important;"></i>
+                </div>
+                <h5 class="card-title">Breast Cancer</h5>
+                <p class="card-text text-muted small">Detect malignancy using tumor features derived from digitized images.</p>
+                <a href="{{ url_for('predict_breast_cancer') }}" class="btn btn-primary stretched-link">Analyze</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thyroid Card -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-activity text-info" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="card-title">Thyroid</h5>
+                <p class="card-text text-muted small">Classify thyroid status (Normal, Hypothyroid, Hyperthyroid) using hormone levels.</p>
+                <a href="{{ url_for('predict_thyroid') }}" class="btn btn-primary stretched-link">Analyze</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PCOS Card -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="bi bi-flower1 text-success" style="font-size: 3rem; color: #a78bfa !important;"></i>
+                </div>
+                <h5 class="card-title">PCOS</h5>
+                <p class="card-text text-muted small">Assess PCOS risk using clinical and physical markers.</p>
+                <a href="{{ url_for('predict_pcos') }}" class="btn btn-primary stretched-link">Analyze</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

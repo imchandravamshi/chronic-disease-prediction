@@ -1,0 +1,45 @@
+
+{% extends "base_layout.html" %}
+
+{% block title %}Thyroid Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Thyroid Disease Prediction</h3>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('predict_thyroid') }}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="T3_Resin" class="form-label">T3 Resin Uptake (%)</label>
+                            <input type="number" step="0.1" class="form-control" id="T3_Resin" name="T3_Resin" required placeholder="e.g. 107">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="Serum_Thyroxin" class="form-label">Total Serum Thyroxin (ug/dl)</label>
+                            <input type="number" step="0.1" class="form-control" id="Serum_Thyroxin" name="Serum_Thyroxin" required placeholder="e.g. 10.1">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="Serum_Triiodothyronine" class="form-label">Total Serum Triiodothyronine (ug/dl)</label>
+                            <input type="number" step="0.1" class="form-control" id="Serum_Triiodothyronine" name="Serum_Triiodothyronine" required placeholder="e.g. 2.2">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="TSH" class="form-label">Basal TSH (uU/ml)</label>
+                            <input type="number" step="0.1" class="form-control" id="TSH" name="TSH" required placeholder="e.g. 0.9">
+                        </div>
+                        <div class="col-md-12">
+                            <label for="Max_TSH_Diff" class="form-label">Max TSH Difference</label>
+                            <input type="number" step="0.1" class="form-control" id="Max_TSH_Diff" name="Max_TSH_Diff" required placeholder="e.g. 1.6">
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Predict Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

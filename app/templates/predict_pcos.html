@@ -1,0 +1,101 @@
+
+{% extends "base_layout.html" %}
+
+{% block title %}PCOS Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">PCOS Prediction</h3>
+                <small class="text-light">Enter clinical parameters for accurate diagnosis</small>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('predict_pcos') }}" method="post">
+                    <h5 class="text-primary mb-3">Physical Attributes</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Age (yrs)</label>
+                            <input type="number" step="1" class="form-control" name="Age" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Weight (Kg)</label>
+                            <input type="number" step="0.1" class="form-control" name="Weight" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Height (Cm)</label>
+                            <input type="number" step="0.1" class="form-control" name="Height" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">BMI</label>
+                            <input type="number" step="0.1" class="form-control" name="BMI" required>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mb-3">Cycle & Hormones</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Cycle Type</label>
+                            <select class="form-select" name="CycleRI">
+                                <option value="2">Regular (2)</option>
+                                <option value="4">Irregular (4)</option>
+                                <option value="5">Other (5)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Cycle Length (days)</label>
+                            <input type="number" step="1" class="form-control" name="CycleLength" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">FSH (mIU/mL)</label>
+                            <input type="number" step="0.01" class="form-control" name="FSH" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">LH (mIU/mL)</label>
+                            <input type="number" step="0.01" class="form-control" name="LH" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">FSH/LH Ratio</label>
+                            <input type="number" step="0.01" class="form-control" name="FSHLH" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">TSH (mIU/L)</label>
+                            <input type="number" step="0.01" class="form-control" name="TSH" required>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary mb-3">Other Clinical Data</h5>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">AMH (ng/mL)</label>
+                            <input type="number" step="0.01" class="form-control" name="AMH" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Vit D3 (ng/mL)</label>
+                            <input type="number" step="0.01" class="form-control" name="VitD3" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">PRG (ng/mL)</label>
+                            <input type="number" step="0.01" class="form-control" name="PRG" required>
+                        </div>
+                        <div class="col-md-3"></div>
+                        <div class="col-md-6">
+                            <label class="form-label">Follicle No. (Left Ovary)</label>
+                            <input type="number" step="1" class="form-control" name="FollicleL" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Follicle No. (Right Ovary)</label>
+                            <input type="number" step="1" class="form-control" name="FollicleR" required>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Predict PCOS Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

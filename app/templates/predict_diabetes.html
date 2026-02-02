@@ -1,0 +1,57 @@
+
+{% extends "base_layout.html" %}
+
+{% block title %}Diabetes Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Diabetes Assessment</h3>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('predict_diabetes') }}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Pregnancies</label>
+                            <input type="number" class="form-control" name="Pregnancies" required value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Glucose (mg/dL)</label>
+                            <input type="number" step="0.1" class="form-control" name="Glucose" required placeholder="e.g. 120">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Blood Pressure (mmHg)</label>
+                            <input type="number" step="0.1" class="form-control" name="BloodPressure" required placeholder="e.g. 70">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Skin Thickness (mm)</label>
+                            <input type="number" step="0.1" class="form-control" name="SkinThickness" required placeholder="e.g. 20">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Insulin (mu U/ml)</label>
+                            <input type="number" step="0.1" class="form-control" name="Insulin" required placeholder="e.g. 79">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">BMI</label>
+                            <input type="number" step="0.1" class="form-control" name="BMI" required placeholder="e.g. 25.0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Diabetes Pedigree Function</label>
+                            <input type="number" step="0.001" class="form-control" name="DiabetesPedigreeFunction" required placeholder="e.g. 0.5">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Age (years)</label>
+                            <input type="number" class="form-control" name="Age" required placeholder="e.g. 30">
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Check Diabetes Risk</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

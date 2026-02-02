@@ -1,0 +1,16 @@
+flask
+pandas
+numpy
+scikit-learn
+catboost
+matplotlib
+seaborn
+jupyter
+ipykernel
+openpyxl
+imbalanced-learn
+requests
+pytest
+flask-login
+flask-sqlalchemy
+werkzeug
