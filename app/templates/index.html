@@ -1,67 +1,153 @@
-
 {% extends "base_layout.html" %}
 
 {% block title %}HealthPredict Dashboard{% endblock %}
 
 {% block content %}
-<div class="text-center mb-5 mt-5">
-    <h1 class="display-4 fw-bold" style="background: linear-gradient(to right, #fff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Chronic Disease Prediction System</h1>
-    <p class="lead mt-3" style="color: var(--text-muted);">AI-powered early detection for Diabetes, Breast Cancer, Thyroid, and PCOS.</p>
+<div class="text-center mb-5 mt-4">
+    <h1 class="display-4 fw-bold" style="background: linear-gradient(to right, #fff, #a5b4fc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="bi bi-heart-pulse-fill text-primary me-2"></i>Chronic Disease Prediction System
+    </h1>
+    <p class="lead mt-3" style="color: var(--text-muted);">
+        An AI-based approach for early detection of chronic diseases using medical features and machine learning models.
+    </p>
 </div>
 
-<div class="row g-4">
+<!-- ABOUT SECTION -->
+<div class="card mb-4 border-0 shadow-sm" style="background-color: var(--card-bg);">
+    <div class="card-body p-4">
+        <h5 class="card-title fw-bold mb-3 text-white"><i class="bi bi-pin-angle-fill text-danger me-2"></i>About the Project</h5>
+        <p class="card-text" style="color: var(--text-muted); line-height: 1.7;">
+            This project is designed to predict whether a patient is likely to have a chronic disease (like Diabetes, Breast Cancer, Thyroid, or PCOS) by analyzing various medical indicators. By leveraging Artificial Intelligence, the system helps medical professionals and individuals make faster, more accurate decisions.
+        </p>
+    </div>
+</div>
+
+<!-- TWO COLUMN INFO SECTION -->
+<div class="row g-4 mb-5">
+    <!-- Why is this Useful -->
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm" style="background-color: #14532d;"> <!-- Dark green -->
+            <div class="card-body p-4 text-white">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bullseye me-2 text-success"></i>Why Is This Project Useful?</h5>
+                <ul class="mb-0 ps-3" style="opacity: 0.9; line-height: 1.8;">
+                    <li>Early detection of chronic disease risks.</li>
+                    <li>Reduces unnecessary lab testing costs.</li>
+                    <li>Educates users about important medical indicators.</li>
+                    <li>Assists doctors with rapid preliminary analysis.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Real-world Applications -->
+    <div class="col-md-6">
+        <div class="card h-100 border-0 shadow-sm" style="background-color: #854d0e;"> <!-- Dark yellow -->
+            <div class="card-body p-4 text-white">
+                <h5 class="fw-bold mb-3"><i class="bi bi-rocket-takeoff-fill me-2 text-warning"></i>Real-world Applications</h5>
+                <ul class="mb-0 ps-3" style="opacity: 0.9; line-height: 1.8;">
+                    <li>Telemedicine health checkup platforms</li>
+                    <li>Integration into hospital decision support systems</li>
+                    <li>Health risk monitoring apps</li>
+                    <li>Patient triage and prioritization workflows</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODELS TABLE -->
+<div class="card border-0 shadow-sm mb-5" style="background-color: var(--card-bg);">
+    <div class="card-body p-4">
+        <h5 class="card-title fw-bold mb-3 text-white"><i class="bi bi-robot text-info me-2"></i>Models Used</h5>
+        <div class="table-responsive">
+            <table class="table table-dark table-borderless table-hover align-middle mb-0" style="background-color: transparent;">
+                <thead style="border-bottom: 2px solid #2d3748;">
+                    <tr>
+                        <th scope="col" class="py-3">Model</th>
+                        <th scope="col" class="py-3">Algorithm</th>
+                        <th scope="col" class="py-3">Type</th>
+                        <th scope="col" class="py-3">Usage</th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: none;">
+                    <tr>
+                        <td class="py-3 fw-bold">CatBoost</td>
+                        <td class="py-3 text-muted">Categorical Boosting</td>
+                        <td class="py-3 text-muted">Supervised Learning</td>
+                        <td class="py-3 text-muted">Gradient boosting classification on tabular data</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 fw-bold">SMOTE</td>
+                        <td class="py-3 text-muted">Synthetic Minority Over-sampling Technique</td>
+                        <td class="py-3 text-muted">Data Preprocessing</td>
+                        <td class="py-3 text-muted">Class imbalance handling during training</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 fw-bold">StandardScaler</td>
+                        <td class="py-3 text-muted">Standardization</td>
+                        <td class="py-3 text-muted">Data Preprocessing</td>
+                        <td class="py-3 text-muted">Scaling features for Z-score generation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-bold mb-4 mt-5 text-white"><i class="bi bi-grid-fill me-2 text-primary"></i>Predictive Modules</h4>
+<div class="row g-4 mb-4">
     <!-- Diabetes Card -->
     <div class="col-md-3">
-        <div class="card h-100 text-center">
+        <div class="card h-100 text-center border-0 shadow-sm" style="background-color: var(--card-bg);">
             <div class="card-body">
                 <div class="mb-3">
                     <i class="bi bi-droplet-fill text-danger" style="font-size: 3rem;"></i>
                 </div>
-                <h5 class="card-title">Diabetes</h5>
+                <h5 class="card-title text-white">Diabetes</h5>
                 <p class="card-text text-muted small">Predict diabetes risk based on medical parameters like Glucose, BMI, etc.</p>
-                <a href="{{ url_for('predict_diabetes') }}" class="btn btn-primary stretched-link">Analyze</a>
+                <a href="{{ url_for('predict_diabetes') }}" class="btn btn-primary stretched-link mt-2">Analyze</a>
             </div>
         </div>
     </div>
 
     <!-- Breast Cancer Card -->
     <div class="col-md-3">
-        <div class="card h-100 text-center">
+        <div class="card h-100 text-center border-0 shadow-sm" style="background-color: var(--card-bg);">
             <div class="card-body">
                 <div class="mb-3">
                     <i class="bi bi-bandaid-fill text-warning" style="font-size: 3rem; color: #f472b6 !important;"></i>
                 </div>
-                <h5 class="card-title">Breast Cancer</h5>
+                <h5 class="card-title text-white">Breast Cancer</h5>
                 <p class="card-text text-muted small">Detect malignancy using tumor features derived from digitized images.</p>
-                <a href="{{ url_for('predict_breast_cancer') }}" class="btn btn-primary stretched-link">Analyze</a>
+                <a href="{{ url_for('predict_breast_cancer') }}" class="btn btn-primary stretched-link mt-2">Analyze</a>
             </div>
         </div>
     </div>
 
     <!-- Thyroid Card -->
     <div class="col-md-3">
-        <div class="card h-100 text-center">
+        <div class="card h-100 text-center border-0 shadow-sm" style="background-color: var(--card-bg);">
             <div class="card-body">
                 <div class="mb-3">
                     <i class="bi bi-activity text-info" style="font-size: 3rem;"></i>
                 </div>
-                <h5 class="card-title">Thyroid</h5>
+                <h5 class="card-title text-white">Thyroid</h5>
                 <p class="card-text text-muted small">Classify thyroid status (Normal, Hypothyroid, Hyperthyroid) using hormone levels.</p>
-                <a href="{{ url_for('predict_thyroid') }}" class="btn btn-primary stretched-link">Analyze</a>
+                <a href="{{ url_for('predict_thyroid') }}" class="btn btn-primary stretched-link mt-2">Analyze</a>
             </div>
         </div>
     </div>
 
     <!-- PCOS Card -->
     <div class="col-md-3">
-        <div class="card h-100 text-center">
+        <div class="card h-100 text-center border-0 shadow-sm" style="background-color: var(--card-bg);">
             <div class="card-body">
                 <div class="mb-3">
                     <i class="bi bi-flower1 text-success" style="font-size: 3rem; color: #a78bfa !important;"></i>
                 </div>
-                <h5 class="card-title">PCOS</h5>
+                <h5 class="card-title text-white">PCOS</h5>
                 <p class="card-text text-muted small">Assess PCOS risk using clinical and physical markers.</p>
-                <a href="{{ url_for('predict_pcos') }}" class="btn btn-primary stretched-link">Analyze</a>
+                <a href="{{ url_for('predict_pcos') }}" class="btn btn-primary stretched-link mt-2">Analyze</a>
             </div>
         </div>
     </div>

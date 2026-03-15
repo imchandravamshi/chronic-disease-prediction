@@ -38,9 +38,15 @@ def evaluate_model(y_test, y_pred, name):
 
 def train_breast_cancer():
     print("\nTraining Breast Cancer Model...")
-    df = pd.read_csv(os.path.join(DATA_DIR, 'breast_cancer.csv'))
-    X = df.drop('target', axis=1)
-    y = df['target']
+    df = pd.read_csv(os.path.join(DATA_DIR, 'breast-cancer.csv'))
+    
+    if 'id' in df.columns:
+        df = df.drop('id', axis=1)
+        
+    df['diagnosis'] = df['diagnosis'].map({'M': 1, 'B': 0})
+    
+    X = df.drop('diagnosis', axis=1)
+    y = df['diagnosis']
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
@@ -52,7 +58,15 @@ def train_breast_cancer():
     X_train_scaled = scaler.fit_transform(X_train_res)
     X_test_scaled = scaler.transform(X_test)
     
-    model = CatBoostClassifier(iterations=200, depth=6, learning_rate=0.1, verbose=0, random_state=42)
+    # Tuning hyperparameters to properly balance generalization without underfitting
+    model = CatBoostClassifier(
+        iterations=300, 
+        depth=5, 
+        learning_rate=0.08, 
+        l2_leaf_reg=4, 
+        verbose=0, 
+        random_state=42
+    )
     model.fit(X_train_scaled, y_train_res)
     
     evaluate_model(y_test, model.predict(X_test_scaled), "Breast Cancer")
@@ -89,7 +103,8 @@ def train_diabetes():
     X_train_scaled = scaler.fit_transform(X_train_res)
     X_test_scaled = scaler.transform(X_test)
     
-    model = CatBoostClassifier(iterations=300, depth=6, learning_rate=0.05, verbose=0, random_state=42)
+    # Slightly deeper tree for Diabetes database to separate complex overlapping classes
+    model = CatBoostClassifier(iterations=400, depth=6, learning_rate=0.06, l2_leaf_reg=3, verbose=0, random_state=42)
     model.fit(X_train_scaled, y_train_res)
     
     evaluate_model(y_test, model.predict(X_test_scaled), "Diabetes")
@@ -123,7 +138,7 @@ def train_thyroid():
     X_train_scaled = scaler.fit_transform(X_train_res)
     X_test_scaled = scaler.transform(X_test)
     
-    model = CatBoostClassifier(iterations=200, verbose=0, random_state=42, loss_function='MultiClass')
+    model = CatBoostClassifier(iterations=300, depth=5, l2_leaf_reg=4, verbose=0, random_state=42, loss_function='MultiClass')
     model.fit(X_train_scaled, y_train_res)
     
     evaluate_model(y_test, model.predict(X_test_scaled), "Thyroid")
@@ -176,7 +191,7 @@ def train_pcos():
     X_train_scaled = scaler.fit_transform(X_train_res)
     X_test_scaled = scaler.transform(X_test)
     
-    model = CatBoostClassifier(iterations=200, verbose=0, random_state=42)
+    model = CatBoostClassifier(iterations=300, depth=5, l2_leaf_reg=4, verbose=0, random_state=42)
     model.fit(X_train_scaled, y_train_res)
     
     evaluate_model(y_test, model.predict(X_test_scaled), "PCOS")

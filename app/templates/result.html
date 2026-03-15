@@ -41,6 +41,98 @@
         </div>
     </div>
 </div>
+
+{% if insights %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-10">
+        <h4 class="mb-4" style="color: var(--accent-color);"><i class="bi bi-graph-up pe-2"></i>Risk Factor Visual Insights</h4>
+        <div class="row g-4">
+            {% for item in insights %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm" style="background-color: var(--card-bg);">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h6 class="text-muted mb-4">{{ item.name }} ({{ item.value }})</h6>
+                        
+                        <div class="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                            {% if item.visual_type == 'circle' %}
+                                <div class="position-relative d-inline-block mb-3" style="width: 100px; height: 100px;">
+                                    <svg viewBox="0 0 36 36" class="circular-chart {{ item.status_color }}">
+                                      <path class="circle-bg"
+                                        d="M18 2.0845
+                                          a 15.9155 15.9155 0 0 1 0 31.831
+                                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        fill="none" stroke-width="3.8"/>
+                                      <path class="circle"
+                                        stroke-dasharray="{{ item.risk_pct }}, 100"
+                                        d="M18 2.0845
+                                          a 15.9155 15.9155 0 0 1 0 31.831
+                                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            {% elif item.visual_type == 'text_arrow' %}
+                                <div class="mb-3 d-flex flex-column align-items-center justify-content-center" style="height: 100px;">
+                                    <h3 class="text-{{ item.status_color }} fw-bold mb-0">{{ item.risk_pct }}%</h3>
+                                    <i class="bi bi-caret-{% if item.status == 'Elevated' or item.status == 'High' %}up{% else %}down{% endif %}-fill text-{{ item.status_color }} fs-4"></i>
+                                </div>
+                            {% else %}
+                                <div class="mb-3 w-100 d-flex flex-column justify-content-center" style="height: 100px;">
+                                    <div class="progress" style="height: 14px; background-color: rgba(255,255,255,0.1); border-radius: 7px; overflow: visible;">
+                                        <div class="progress-bar custom-bg-{{ item.status_color }}" role="progressbar" style="width: {{ item.risk_pct }}%; border-radius: 7px;" aria-valuenow="{{ item.risk_pct }}" aria-valuemin="0" aria-valuemax="100">
+                                            <span style="position: absolute; margin-left: 10px; font-size: 0.7rem; font-weight: bold;">{{ item.risk_pct }}%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <p class="mb-2 fw-bold text-{{ item.status_color }}">Status: {{ item.status }}</p>
+                            <small class="text-muted d-block" style="font-size: 0.8rem;">
+                                <i class="bi bi-square-fill text-{{ item.status_color }} me-1" style="font-size: 0.6rem;"></i> 
+                                {{ item.msg }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .circular-chart {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: 100%;
+    }
+    .circle-bg {
+      stroke: rgba(255,255,255,0.1);
+    }
+    .circle {
+      animation: progress 1.5s ease-out forwards;
+    }
+    .circular-chart.success .circle { stroke: #4ade80; }
+    .circular-chart.warning .circle { stroke: #fbbf24; }
+    .circular-chart.danger .circle { stroke: #f87171; }
+    
+    @keyframes progress {
+      0% {
+        stroke-dasharray: 0 100;
+      }
+    }
+    
+    .text-success { color: #4ade80 !important; }
+    .text-warning { color: #fbbf24 !important; }
+    .text-danger { color: #f87171 !important; }
+    .custom-bg-success { background-color: #4ade80 !important; }
+    .custom-bg-warning { background-color: #fbbf24 !important; }
+    .custom-bg-danger { background-color: #f87171 !important; }
+</style>
+{% endif %}
+
 <!-- Add Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
 {% endblock %}

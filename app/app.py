@@ -63,6 +63,102 @@ scalers['thyroid'] = load_scaler('thyroid')
 scalers['pcos'] = load_scaler('pcos')
 
 
+# --- Insights Generator ---
+def generate_diabetes_insights(feature_names, original_features):
+    insights = []
+    
+    rules = {
+        'Pregnancies': {'normal': 3, 'borderline': 5, 'msgs': ['Normal', 'Slightly increased risk', 'High number of pregnancies increases risk'], 'max_val': 15},
+        'Glucose': {'normal': 99, 'borderline': 125, 'msgs': ['Normal fasting glucose', 'Borderline high (Prediabetes range)', 'High diabetes risk'], 'max_val': 250},
+        'BloodPressure': {'normal': 80, 'borderline': 89, 'msgs': ['Normal BP', 'Elevated BP', 'High blood pressure'], 'max_val': 140},
+        'SkinThickness': {'normal': 30, 'borderline': 40, 'msgs': ['Normal body fat layer', 'Slightly elevated', 'High body fat layer'], 'max_val': 80},
+        'Insulin': {'normal': 166, 'borderline': 200, 'msgs': ['Normal insulin level', 'Elevated insulin', 'High insulin resistance risk'], 'max_val': 400},
+        'BMI': {'normal': 24.9, 'borderline': 29.9, 'msgs': ['Healthy weight', 'Overweight', 'Obesity related diabetes risk'], 'max_val': 50},
+        'DiabetesPedigreeFunction': {'normal': 0.5, 'borderline': 0.8, 'msgs': ['Low genetic risk', 'Moderate genetic risk', 'Strong genetic risk'], 'max_val': 2.5},
+        'Age': {'normal': 40, 'borderline': 45, 'msgs': ['Lower risk age group', 'Moderate risk age group', 'Increased age-related risk'], 'max_val': 80}
+    }
+    
+    for i, name in enumerate(feature_names):
+        val = original_features[i]
+        rule = rules.get(name)
+        
+        if rule:
+            risk_pct = min(100, int((val / rule['max_val']) * 100))
+            if risk_pct < 10: risk_pct = 15 # visually useful baseline
+            
+            if val <= rule['normal']:
+                status = 'Normal'
+                status_color = 'success'
+                visual_type = 'circle'
+                msg = rule['msgs'][0]
+                severity = 0
+            elif val <= rule['borderline']:
+                status = 'Borderline'
+                status_color = 'warning'
+                visual_type = 'text_arrow'
+                msg = rule['msgs'][1]
+                severity = 1
+            else:
+                status = 'High Risk'
+                status_color = 'danger'
+                visual_type = 'bar'
+                msg = rule['msgs'][2]
+                severity = 2
+                
+            insights.append({
+                'name': name,
+                'value': f"{val:.1f}" if val % 1 != 0 else str(int(val)),
+                'severity': severity,
+                'risk_pct': risk_pct,
+                'status': status,
+                'status_color': status_color,
+                'visual_type': visual_type,
+                'msg': msg
+            })
+            
+    # Sort by severity first, then by actual risk percentage
+    insights.sort(key=lambda x: (x['severity'], x['risk_pct']), reverse=True)
+    return insights[:6]
+
+def generate_insights(feature_names, original_features, scaled_features):
+    insights = []
+    for i, name in enumerate(feature_names):
+        orig_val = original_features[i]
+        z_score = scaled_features[i]
+        
+        risk_pct = min(100, int((abs(z_score) / 3.0) * 100))
+        
+        if abs(z_score) <= 1.0:
+            status = 'Normal'
+            status_color = 'success'
+            visual_type = 'circle'
+            msg = 'Value is within the normal optimal range.'
+        elif 1.0 < abs(z_score) <= 2.0:
+            status = 'Elevated' if z_score > 0 else 'Low'
+            status_color = 'warning'
+            visual_type = 'text_arrow'
+            msg = f'Value is {"higher" if z_score > 0 else "lower"} than average.'
+        else:
+            status = 'High' if z_score > 0 else 'Severe Low'
+            status_color = 'danger'
+            visual_type = 'bar'
+            msg = f'Value is significantly {"higher" if z_score > 0 else "lower"} than average.'
+            
+        insights.append({
+            'name': name,
+            'value': f"{orig_val:.2f}",
+            'z_score_abs': abs(z_score),
+            'risk_pct': risk_pct,
+            'status': status,
+            'status_color': status_color,
+            'visual_type': visual_type,
+            'msg': msg
+        })
+        
+    insights.sort(key=lambda x: x['z_score_abs'], reverse=True)
+    return insights[:6]
+
+
 # --- Routes ---
 
 @app.route('/')
@@ -117,16 +213,25 @@ def predict_breast_cancer():
     if request.method == 'POST':
         try:
             features = [float(x) for x in request.form.values()]
-            features_array = np.array([features])
+            features_array_orig = np.array([features])
+            features_array = features_array_orig.copy()
             
             if scalers['breast_cancer']:
-                features_array = scalers['breast_cancer'].transform(features_array)
+                features_array = scalers['breast_cancer'].transform(features_array_orig)
+                
+            feature_names = ['radius_mean', 'texture_mean', 'perimeter_mean', 'area_mean', 'smoothness_mean',
+                             'compactness_mean', 'concavity_mean', 'concave points_mean', 'symmetry_mean', 'fractal_dimension_mean',
+                             'radius_se', 'texture_se', 'perimeter_se', 'area_se', 'smoothness_se',
+                             'compactness_se', 'concavity_se', 'concave points_se', 'symmetry_se', 'fractal_dimension_se',
+                             'radius_worst', 'texture_worst', 'perimeter_worst', 'area_worst', 'smoothness_worst',
+                             'compactness_worst', 'concavity_worst', 'concave points_worst', 'symmetry_worst', 'fractal_dimension_worst']
+            insights = generate_insights(feature_names, features, features_array[0])
             
             model = models['breast_cancer']
             if model:
                 prediction = model.predict(features_array)[0]
                 result = "Malignant" if prediction == 1 else "Benign"
-                return render_template('result.html', disease='Breast Cancer', result=result)
+                return render_template('result.html', disease='Breast Cancer', result=result, insights=insights)
         except Exception as e:
             flash(f"Error: {str(e)}")
             
@@ -148,16 +253,20 @@ def predict_diabetes():
                 float(request.form['DiabetesPedigreeFunction']),
                 float(request.form['Age'])
             ]
-            features_array = np.array([features])
+            features_array_orig = np.array([features])
+            features_array = features_array_orig.copy()
             
             if scalers['diabetes']:
-                features_array = scalers['diabetes'].transform(features_array)
+                features_array = scalers['diabetes'].transform(features_array_orig)
+                
+            feature_names = ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age']
+            insights = generate_diabetes_insights(feature_names, features)
             
             model = models['diabetes']
             if model:
                 prediction = model.predict(features_array)[0]
                 result = "Diabetic" if prediction == 1 else "Non-Diabetic"
-                return render_template('result.html', disease='Diabetes', result=result)
+                return render_template('result.html', disease='Diabetes', result=result, insights=insights)
         except Exception as e:
             flash(f"Error: {str(e)}")
             
@@ -175,10 +284,14 @@ def predict_thyroid():
                 float(request.form['TSH']),
                 float(request.form['Max_TSH_Diff'])
             ]
-            features_array = np.array([features])
+            features_array_orig = np.array([features])
+            features_array = features_array_orig.copy()
             
             if scalers['thyroid']:
-                features_array = scalers['thyroid'].transform(features_array)
+                features_array = scalers['thyroid'].transform(features_array_orig)
+                
+            feature_names = ['T3_Resin', 'Serum_Thyroxin', 'Serum_Triiodothyronine', 'TSH', 'Max_TSH_Diff']
+            insights = generate_insights(feature_names, features, features_array[0])
             
             model = models['thyroid']
             if model:
@@ -186,7 +299,7 @@ def predict_thyroid():
                 pred_val = prediction[0] if isinstance(prediction, (list, np.ndarray)) else prediction
                 classes = {0: 'Negative (Normal)', 1: 'Hypothyroid', 2: 'Hyperthyroid'}
                 result = classes.get(int(pred_val), "Unknown")
-                return render_template('result.html', disease='Thyroid', result=result)
+                return render_template('result.html', disease='Thyroid', result=result, insights=insights)
         except Exception as e:
             flash(f"Error: {str(e)}")
             
@@ -215,17 +328,21 @@ def predict_pcos():
                 float(data['FollicleL']),
                 float(data['FollicleR'])
             ]
-            features_array = np.array([features])
+            features_array_orig = np.array([features])
+            features_array = features_array_orig.copy()
             
             if scalers['pcos']:
-                features_array = scalers['pcos'].transform(features_array)
+                features_array = scalers['pcos'].transform(features_array_orig)
+                
+            feature_names = ['Age', 'Weight', 'Height', 'BMI', 'CycleRI', 'CycleLength', 'FSH', 'LH', 'FSHLH', 'TSH', 'AMH', 'VitD3', 'PRG', 'FollicleL', 'FollicleR']
+            insights = generate_insights(feature_names, features, features_array[0])
                 
             model = models['pcos']
             if model:
                 prediction = model.predict(features_array)[0]
                 pred_val = prediction[0] if isinstance(prediction, (list, np.ndarray)) else prediction
                 result = "Infected (PCOS Detected)" if int(pred_val) == 1 else "Not Infected (Normal)"
-                return render_template('result.html', disease='PCOS', result=result)
+                return render_template('result.html', disease='PCOS', result=result, insights=insights)
         except Exception as e:
             flash(f"Error: {str(e)}")
             
